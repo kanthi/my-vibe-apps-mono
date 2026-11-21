@@ -17,7 +17,7 @@ templates/    copy-paste starters — copy into apps/, never import
 | App | What it is | Stack | Status |
 |-----|------------|-------|--------|
 | [pramana](apps/pramana/) | Menu-bar Activity Monitor that lists apps, not processes | macOS (not started) | wip |
-| [focus](apps/focus/) | Menu-bar Pomodoro timer | macOS (not started) | wip |
+| [ekagra](apps/ekagra/) | Menu-bar Pomodoro timer (Ekagra, formerly Focus) | macOS (SwiftUI/AppKit, SwiftPM) | wip |
 | [meter](apps/meter/) | Mac app and menu-bar monitor of local AI usage: Codex, Grok, Claude Code, Cursor, agy | macOS (Swift / SwiftUI, SwiftPM) | wip |
 | [meter-gpui](apps/meter-gpui/) | Rust + GPUI rewrite of Meter, with an AppKit menu bar item | macOS (Rust / GPUI / objc2) | wip |
 | [machealth](apps/machealth/) | Local-first Mac health monitor, plain-English task manager, AI agent tracker, load balancer, and cleaner | macOS (Rust / GPUI / NSH / objc2) | wip |
