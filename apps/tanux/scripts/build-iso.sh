@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
-# Build the Tanux installer ISO (Fedora Everything base + Tanux RPMs, Kickstarts,
+# Build a Tanux installer ISO (Fedora Everything base + Tanux RPMs, Kickstarts,
 # Anaconda branding product.img, and white-on-black GRUB boot menu).
 # Run on macOS (inside OrbStack builder automatically) or directly on Fedora.
+#
+#   ./scripts/build-iso.sh            # desktop ISO: build/tanux-45-<arch>.iso
+#   ./scripts/build-iso.sh server     # server ISO: build/tanux-server-45-<arch>.iso
 set -euo pipefail
+
+ISO_KIND="${1:-desktop}"
+case "$ISO_KIND" in
+  desktop|server) ;;
+  *) echo "usage: $0 [desktop|server]" >&2; exit 1 ;;
+esac
 
 cd "$(dirname "$0")/.."
 APP="$PWD"
@@ -13,8 +22,12 @@ UPSTREAM_VER="${TANUX_UPSTREAM_BUILD:-45-1.4}"
 UPSTREAM_ISO="build/upstream/Fedora-Everything-netinst-${ARCH}-${UPSTREAM_VER}.iso"
 UPSTREAM_CHECKSUM="build/upstream/Fedora-Everything-${UPSTREAM_VER}-${ARCH}-CHECKSUM"
 BASE_URL="https://dl.fedoraproject.org/pub/fedora/linux/releases/${FEDORA_VER}/Everything/${ARCH}/iso"
-ISO_LABEL="TANUX_${FEDORA_VER}"
-OUT_ISO="build/tanux-${FEDORA_VER}-${ARCH}.iso"
+# Label, file name and installer product name come from installer/editions.py.
+read -r ISO_LABEL FILE_PREFIX PRODUCT < <(python3 -c "
+import sys; sys.path.insert(0, 'installer')
+from editions import ISOS; i = ISOS['$ISO_KIND']
+print(i['label'], i['file_prefix'], i['product'])")
+OUT_ISO="build/${FILE_PREFIX}-${FEDORA_VER}-${ARCH}.iso"
 
 mkdir -p build/upstream
 
@@ -54,10 +67,10 @@ build_inside_fedora="
 
   # 1. Generate Kickstarts, grub.cfg, and white-on-black GRUB theme assets
   python3 installer/build_configs.py \
+    --iso '$ISO_KIND' \
     --ks-dir \"\$WORK/ks\" \
     --grub-cfg \"\$WORK/grub/grub.cfg\" \
-    --theme-dir \"\$WORK/grub/theme\" \
-    --label '$ISO_LABEL'
+    --theme-dir \"\$WORK/grub/theme\"
 
   for ks in \"\$WORK\"/ks/*.ks; do
     ksvalidator -v 'F${FEDORA_VER}' \"\$ks\"
@@ -66,7 +79,7 @@ build_inside_fedora="
   # 3. Build Anaconda branding product.img (cpio.gz unpacked to /updates at boot)
   cat > \"\$WORK/product/.buildstamp\" <<EOF
 [Main]
-Product=Tanux
+Product=$PRODUCT
 Version=${FEDORA_VER}
 BugURL=your distribution provided bug reporting tool
 IsFinal=True

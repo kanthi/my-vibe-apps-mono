@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Validate every Tanux Kickstart and check DNF5 package resolution for all
-# five editions. Run on macOS. Optional args: edition IDs (e.g. kde sway).
+# Validate every Tanux Kickstart (desktop and server ISO) and check DNF5
+# package resolution. Run on macOS. Optional args: an ISO name, edition IDs or
+# iso/edition (e.g. server, kde, server/minimal).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

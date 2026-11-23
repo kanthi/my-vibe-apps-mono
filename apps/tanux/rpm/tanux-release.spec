@@ -77,7 +77,7 @@ Conflicts:      tanux-release-variant
 Release identity files for Tanux Sway.
 
 %package server
-Summary:        Tanux release files (Server Minimal)
+Summary:        Tanux release files (Server)
 Requires:       tanux-release-common = %{version}-%{release}
 Requires:       distribution-systemd-presets
 Provides:       system-release
@@ -93,7 +93,7 @@ Conflicts:      generic-release
 Conflicts:      tanux-release-variant
 
 %description server
-Release identity files for Tanux Server Minimal.
+Release identity files for Tanux Server (Minimal, FTP, Containers).
 
 %package server-web
 Summary:        Tanux release files (Server Web)
@@ -173,7 +173,7 @@ EOF
 write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-default "" ""
 write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-kde "KDE Plasma" "kde"
 write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-sway "Sway" "sway"
-write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-server "Server Minimal" "server"
+write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-server "Server" "server"
 write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-server-web "Server Web" "server-web"
 write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-security "Security Edition" "security"
 touch %{buildroot}%{_prefix}/lib/os-release

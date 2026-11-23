@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Validate every Tanux Kickstart with ksvalidator and dry-run DNF5 resolution.
 
-Mirrors Tanix's check_desktops.py: ensures every edition in installer/editions.py
-generates a syntactically valid Kickstart whose package set resolves cleanly
+Mirrors Tanix's check_desktops.py: ensures every edition of every ISO in
+installer/editions.py (desktop and server) generates a syntactically valid Kickstart whose package set resolves cleanly
 against Fedora 45 + build/repo/.
 """
 import os
@@ -13,7 +13,7 @@ import tempfile
 APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(APP_DIR, "installer"))
 from build_configs import render_kickstart
-from editions import COMMON_EXCLUDES, EDITIONS, FEDORA_VERSION
+from editions import COMMON_EXCLUDES, FEDORA_VERSION, ISOS
 
 
 def main() -> None:
@@ -44,12 +44,15 @@ def main() -> None:
                 f"enabled=1\ngpgcheck=0\n"
             )
 
-        for ed in EDITIONS:
-            eid = ed["id"]
-            if only and eid not in only:
+        editions = [
+            (iso_name, ed) for iso_name, iso in ISOS.items() for ed in iso["editions"]
+        ]
+        for iso_name, ed in editions:
+            eid = f"{iso_name}/{ed['id']}"
+            if only and eid not in only and ed["id"] not in only and iso_name not in only:
                 continue
 
-            ks_path = os.path.join(tmp, f"{eid}.ks")
+            ks_path = os.path.join(tmp, f"{iso_name}-{ed['id']}.ks")
             with open(ks_path, "w", encoding="utf-8") as fh:
                 fh.write(render_kickstart(ed))
 
@@ -66,7 +69,7 @@ def main() -> None:
             cmd = [
                 "dnf5",
                 "-q",
-                f"--installroot={os.path.join(tmp, 'root-' + eid)}",
+                f"--installroot={os.path.join(tmp, f'root-{iso_name}-' + ed['id'])}",
                 f"--releasever={FEDORA_VERSION}",
                 f"--setopt=reposdir={repos_dir}",
                 f"--setopt=cachedir={cache_dir}",
@@ -90,7 +93,7 @@ def main() -> None:
                     if "Installing:" in line
                 ]
                 summary = count_line[-1] if count_line else "ok"
-                print(f"ok    {eid:<16} {summary}", flush=True)
+                print(f"ok    {eid:<24} {summary}", flush=True)
             else:
                 failed.append(eid)
                 print(f"FAIL  {eid} (dnf5)\n{combined[-3000:]}", flush=True)

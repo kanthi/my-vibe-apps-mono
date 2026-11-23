@@ -1,5 +1,7 @@
 # The Tanux ISO and installer
 
+This page covers the desktop ISO. The text-only Tanux Server ISO (Minimal / Web / FTP / Containers / Custom) is in [server-iso.md](server-iso.md); both are generated from the same `installer/editions.py`.
+
 ## One netinstall ISO, five editions
 
 Tanux uses a **Fedora Everything–style netinstall ISO** (`build/tanux-45-aarch64.iso`, ~1.3 GB). Instead of carrying a ~3 GB live KDE desktop that has to be copied and stripped for servers or alternate desktops, it boots straight into Anaconda and installs only the selected edition's exact RPMs from Fedora 45 mirrors plus the embedded `/tanux-repo` on the ISO.

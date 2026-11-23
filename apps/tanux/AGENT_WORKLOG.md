@@ -91,3 +91,39 @@
 2. Install-test `KDE Plasma` and `Sway` in Fusion to verify `tanux-desktop-kde` (top bar, dock, left window buttons, wallpaper) and `tanux-desktop-sway`.
 3. Populate `Requires:` in `rpm/tanux-security.spec` once the Security Edition tool list is chosen.
 4. Commit when ready (remind user: everything under `apps/tanux/` and root `README.md` changes are currently uncommitted).
+
+## 2026-11-19: Tanux Server ISO (text installer, boot menu per server role)
+
+**Request:** "create Tanux Server edition similar to Tanix, for now focus on minimal server with ssh and add more to grub menu similar to Tanix Server". Still: do not commit.
+
+**Done** (details in `docs/server-iso.md`)
+- `installer/editions.py`: server roles defined once (`SERVER_BASE` = SSH base, `SERVER_ROLES` = web, ftp, containers; `server_edition()` merges them). New `SERVER_EDITIONS` (Minimal default, Web, FTP, Containers, Custom) and `ISOS` (desktop/server: label, file prefix, product name). Desktop ISO's server editions now come from the same helper (same packages as before).
+- `installer/build_configs.py`: `--iso desktop|server` (replaces `--label`); `text` Kickstarts + `inst.text` on GRUB entries; `firewall --port` and `--remove-service`; Custom Kickstart = `%include /tmp/tanux-custom.ks` + a bash `%pre` prompt on tty6 that writes it (no line starts with `%`, so headers are printed with printf); troubleshooting entries use the ISO's first edition; theme title per ISO.
+- Firewall: server installs close `cockpit` (Fedora's default `FedoraServer` zone opens it; found on the first installed VM).
+- `rpm/tanux-release.spec`: `tanux-release-server` variant renamed "Server Minimal" -> "Server" (shared by Minimal/FTP/Containers).
+- `scripts/build-iso.sh [desktop|server]`, `check_kickstarts.py` checks both ISOs (args: ISO, edition or iso/edition), `fusion-vm.sh` honours `TANUX_ISO`.
+- Docs: new `docs/server-iso.md`, README, building.md, product.md, installer.md pointer, root catalog row; screenshots `server-boot-menu.png`, `server-installer-hub.png`, `server-installer-complete.png`.
+
+**Verified (2026-11-19)**
+- `check-kickstarts.sh`: all 10 Kickstarts pass `ksvalidator -v F45` and DNF5 resolution (server: minimal 535, web 538, ftp 536, containers 581, custom/all roles 585; desktop editions unchanged).
+- `build-iso.sh server`: `build/tanux-server-45-aarch64.iso`, 1.3 GB.
+- Fusion VM `build/vm-server/` (VNC 5902), separate from the paused desktop test VM in `build/vm/` (left untouched):
+  - Boot menu: 5 entries + Troubleshooting, title "Tanux Server".
+  - Minimal: text-mode install complete; installed disk boots; `Tanux 45 (Server)`, sshd/firewalld/NetworkManager active, multi-user.target, SELinux enforcing, no fedora-release, 571 RPMs, ~1 GB used; SSH password login from the Mac works; root SSH refused. Firewall had `cockpit` open -> fixed in Kickstarts (see above).
+  - Custom (SSH only): prompt appears on tty6 and `%include` works (hub shows "Custom software selected"). Showed "clear: command not found" (no `clear` in install.img) -> replaced with an escape-sequence function.
+  - Custom install (built with the cockpit fix) completed; installed disk boots, SSH login works, `Tanux 45 (Server)`, firewall services `dhcpv6-client ssh` (cockpit gone), 571 RPMs.
+- ISO rebuilt afterwards with the `clear` fix (checked inside the ISO's `/ks/custom.ks`); that last rebuild was not booted again.
+
+**Not tested:** Web, FTP, Containers entries and Custom with roles end to end (they only pass ksvalidator + DNF5); FTP under SELinux (home-dir access/write not checked); x86_64; real hardware. Server ISO is 1.3 GB (upstream install.img); shrinking needs a custom lorax build.
+
+**Status:** `build/tanux-server-45-aarch64.iso` current. Server test VM `build/vm-server/` powered off (installed Custom/SSH-only disk kept). Desktop test VM `build/vm/` untouched (still paused from 2026-11-17). Builder stopped. Nothing committed; uncommitted Tanix changes in the tree are from other work, not this session.
+
+**Next:** install-test Web/FTP/Containers (and FTP with SELinux); consider a database role (Tanix idea list); optional smaller server ISO via lorax; commit when the user asks.
+
+## 2026-11-20: disk cleanup
+
+**Request:** "Yes, clean up" (made from the Tanix session, covering the test files of both distros).
+
+**Done:** deleted the test VMs `build/vm-server` (2.8 GB) and `build/vm` (only an ISO link left), and removed the "Tanux test server" entry from Fusion's `vmInventory` (backup in that session's scratchpad).
+
+**Kept:** `build/tanux-45-aarch64.iso`, `build/tanux-server-45-aarch64.iso`, `build/upstream` (1.3 GB of downloads, needed by the next build), `build/repo`.

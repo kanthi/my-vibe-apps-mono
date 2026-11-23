@@ -21,8 +21,9 @@ Set `TANUX_BUILDER` in your shell to use a different OrbStack machine name.
 ## Check the editions
 
 ```sh
-./scripts/check-kickstarts.sh            # all five editions
-./scripts/check-kickstarts.sh kde sway   # subset
+./scripts/check-kickstarts.sh            # every edition of both ISOs
+./scripts/check-kickstarts.sh kde sway   # subset (edition IDs)
+./scripts/check-kickstarts.sh server     # one ISO (or server/minimal)
 ```
 
 Rebuilds the local RPM repo (`build/repo/`), renders the Kickstarts from `installer/editions.py`, validates every Kickstart with `ksvalidator -v F45`, and dry-runs `dnf5 --releasever=45 install` against Fedora 45 mirrors plus `build/repo/` to catch missing packages, group renames, or RPM conflicts.
@@ -31,7 +32,8 @@ Rebuilds the local RPM repo (`build/repo/`), renders the Kickstarts from `instal
 
 ```sh
 ./scripts/build-rpms.sh   # optional: builds only the 14 noarch RPMs into build/repo/
-./scripts/build-iso.sh    # builds RPMs + writes build/tanux-45-aarch64.iso
+./scripts/build-iso.sh          # builds RPMs + writes build/tanux-45-aarch64.iso
+./scripts/build-iso.sh server   # same pipeline, server boot menu: build/tanux-server-45-aarch64.iso
 ```
 
 What `scripts/build-iso.sh` does:
@@ -41,7 +43,7 @@ What `scripts/build-iso.sh` does:
 3. Renders `/ks/*.ks`, `/EFI/BOOT/grub.cfg`, and the white-on-black GRUB theme from `installer/editions.py` and `installer/grub/theme.txt`, validating every Kickstart with `ksvalidator`.
 4. Builds `images/product.img` (gzipped `cpio`) with `.buildstamp`, Tanux purple Anaconda GTK CSS/images, and Plymouth mark assets.
 5. Injects the Tanux `grub.cfg` and theme into `images/efiboot.img` via `mtools` (no root or loop mounts needed).
-6. Repacks the ISO with `xorriso` under volume ID `TANUX_45` and implants MD5 sums with `implantisomd5`.
+6. Repacks the ISO with `xorriso` under volume ID `TANUX_45` (server ISO: `TANUX_SRV_45`; label, file name and product name come from `ISOS` in `installer/editions.py`) and implants MD5 sums with `implantisomd5`.
 
 `build/` is ignored by git. Rebuilding after any change takes only a few seconds once the upstream ISO is cached.
 

@@ -26,7 +26,7 @@ templates/    copy-paste starters — copy into apps/, never import
 | [timed-macos-scr](apps/timed-macos-scr/) | 3D analog clock macOS screen saver with live seconds and top-right digital HUD | macOS (Swift / SwiftUI / ScreenSaver) | usable |
 | [khoop](apps/khoop/) | Offline-first WHOOP companion & calorie deficit tracker | Multidevice: Swift / SwiftUI (iOS, macOS, watchOS) & Kotlin / Compose (Android) | usable |
 | [tanix](apps/tanix/) | Custom Linux distro based on NixOS: one flake builds a live + installer ISO offering KDE, Hyprland, two server setups and a Security Edition | Linux distro (NixOS / Nix flakes, Calamares) | wip |
-| [tanux](apps/tanux/) | Custom Linux distro based on Fedora 45: Everything-style netinstall ISO offering KDE, Sway, two server setups and a Security Edition | Linux distro (Fedora 45; Everything netinst + Anaconda + RPMs) | wip |
+| [tanux](apps/tanux/) | Custom Linux distro based on Fedora 45: Everything-style netinstall ISO offering KDE, Sway, two server setups and a Security Edition, plus a text-only Tanux Server ISO (SSH, web, FTP, containers) | Linux distro (Fedora 45; Everything netinst + Anaconda + RPMs) | wip |
 | [guarto](apps/guarto/) | Renamed Octavo and moved to [kanthi/octavo](https://github.com/kanthi/octavo): Markdown books to a website, EPUB and PDF | CLI (Go) | graduated |
 
 Status is one of: `wip`, `usable`, `shipped`, `archived`, `graduated`.

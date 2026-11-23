@@ -11,6 +11,7 @@ Install one image and get a Fedora system set up the way I want it: packages, de
 ## What it ships
 
 - One Fedora Everything–style netinstall ISO (`build/tanux-45-aarch64.iso`, ~1.3 GB) built by customizing the official Fedora 45 Everything netinstall ISO.
+- A Tanux Server ISO (`build/tanux-server-45-aarch64.iso`, ~1.3 GB) from the same pipeline: text-mode installer, boot menu Minimal (SSH) / Web / FTP / Containers / Custom, matching the Tanix Server ISO ([server-iso.md](server-iso.md)).
 - A classic white-on-black GRUB boot menu offering five editions: KDE Plasma, Sway, Server: Minimal, Server: Web (Caddy), and Security Edition.
 - An interactive Anaconda installer branded with Tanux (`product.img`) that lets the user choose language, disk/partitioning, and user account while applying that edition's Kickstart package set and post-install setup.
 - An embedded local DNF repository (`/tanux-repo`) inside the ISO carrying all Tanux `noarch` RPMs (`tanux-release-*`, `tanux-logos`, `tanux-backgrounds`, `tanux-desktop-kde`, `tanux-desktop-sway`, `tanux-server-web`, `tanux-security`).
@@ -30,6 +31,7 @@ Install one image and get a Fedora system set up the way I want it: packages, de
 - **Desktops (2026-11-17): KDE Plasma and Sway.** Hyprland is not in official Fedora 45 repos; Sway (`@sway-desktop-environment`) is in official repos and replaced Hyprland to avoid third-party COPRs.
 - **KDE look:** macOS-style layout using stock Plasma parts only (top bar with global menu, bottom floating dock, left window buttons) + Tanux dark wallpaper.
 - **Servers:** Minimal (`openssh-server`, `NetworkManager`, `firewalld`, root SSH login disabled) and Web (`caddy` serving `/var/www` on `:80`, firewall open for SSH/HTTP/HTTPS).
+- **Server ISO (2026-11-19):** separate text-only ISO like Tanix's, same base and pipeline as the desktop ISO; roles defined once in `installer/editions.py` (`SERVER_ROLES`); Custom asks for roles in a Kickstart `%pre` prompt. Server installs report `Tanux 45 (Server)`.
 - **Security Edition (2026-11-17):** KDE Plasma + `tanux-release-security` + `tanux-security` meta-package, with its tool list intentionally empty for now (matching Tanix's `security.nix`).
 - **Build host:** OrbStack machine `tanux-builder` (`fedora:44` `arm64`, building `noarch` `.fc45` RPMs and repacking the `aarch64` ISO).
 - **Testing:** VMware Fusion (`arm64`), attaching the ISO as a SATA disk with bridged `vmxnet3` networking.

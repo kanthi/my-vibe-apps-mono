@@ -2,7 +2,8 @@
 # Create and start a VMware Fusion test VM for the newest ISO in build/.
 # Run on macOS (Apple Silicon). The VM lives in build/vm/, which git ignores.
 #
-#   ./scripts/fusion-vm.sh          # new empty disk, boot the ISO
+#   ./scripts/fusion-vm.sh          # new empty disk, boot the newest ISO in build/
+#   TANUX_ISO=build/tanux-server-45-aarch64.iso ./scripts/fusion-vm.sh
 #   ./scripts/fusion-vm.sh disk     # keep the disk, boot the installed system
 #   ./scripts/fusion-vm.sh stop     # power the VM off
 #
@@ -33,7 +34,8 @@ if "$FUSION/vmrun" list | grep -qF "$VMX"; then
 fi
 
 if [ "$MODE" = iso ]; then
-  ISO="$(ls -t "$PWD"/build/tanux-*.iso | head -1)"
+  ISO="${TANUX_ISO:-$(ls -t "$PWD"/build/tanux-*.iso | head -1)}"
+  case "$ISO" in /*) ;; *) ISO="$PWD/$ISO" ;; esac
   rm -rf "$VM_DIR"
   mkdir -p "$VM_DIR"
 
