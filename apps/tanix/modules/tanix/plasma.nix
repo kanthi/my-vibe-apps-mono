@@ -2,8 +2,9 @@
 #
 #   - Tanix wallpaper on the login screen (SDDM) and the lock screen
 #   - the Tanix accent colour, on Plasma's stock Breeze theme
-#   - the Tanix icon themes: "Tanix Minimal 3D" (default) and "Tanix Minimal"
-#     (flat), both installed and switchable in System Settings > Icons
+#   - the Tanix icon themes: "Tanix Glass" (frosted glass discs, default),
+#     "Tanix Minimal Skue" (skeuomorphic objects), "Tanix Minimal 3D" and
+#     "Tanix Minimal" (flat), all installed and switchable in System Settings > Icons
 #   - a few extra everyday apps, and Flatpak with Flathub in Discover
 #     (both left out of the Security Edition, see security.nix)
 {
@@ -20,7 +21,7 @@ let
   extras = config.tanix.desktop.extras;
   iconTheme = config.tanix.desktop.iconTheme;
 
-  # Both Tanix icon themes. They cover the everyday apps and inherit Breeze
+  # The Tanix icon themes. They cover the everyday apps and inherit Breeze
   # for every other icon. Theme folder names are the ids used in kdeglobals.
   iconThemes = pkgs.runCommand "tanix-icon-themes" { } ''
     mkdir -p $out/share/icons
@@ -39,13 +40,17 @@ in
     type = lib.types.enum [
       "tanix-minimal-3d"
       "tanix-minimal"
+      "tanix-minimal-skue"
+      "tanix-glass"
       "breeze"
     ];
-    default = "tanix-minimal-3d";
+    default = "tanix-glass";
     description = ''
-      Default icon theme on KDE Plasma: "tanix-minimal-3d" (Tanix Minimal 3D),
-      "tanix-minimal" (Tanix Minimal, flat) or Plasma's stock "breeze". Both
-      Tanix themes are always installed, so users can switch in System Settings.
+      Default icon theme on KDE Plasma: "tanix-glass" (Tanix Glass, frosted
+      glass discs), "tanix-minimal-skue" (Tanix Minimal Skue, skeuomorphic),
+      "tanix-minimal-3d" (Tanix Minimal 3D), "tanix-minimal" (Tanix Minimal,
+      flat) or Plasma's stock "breeze". All Tanix themes are always installed,
+      so users can switch in System Settings.
     '';
   };
 

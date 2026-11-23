@@ -302,3 +302,210 @@ User asked whether the ISO can install offline: not yet (netinstall). Options an
 **Status:** checked as rendered sheets at full size only, not at 16-32 px. Nothing wired in (`modules/tanix/assets/tanix-logo.svg`, Plymouth, installer branding unchanged). Not committed.
 
 **Next:** user picks a mark; then test it small, and apply to logo, Plymouth, GRUB theme, installer branding, wallpapers and `docs/branding.md`. Consider deleting `icon/concepts/`.
+
+## 2026-11-19: brand concepts, round 3 (isometric)
+
+**Request:** "Another reference for Tanix": an isometric-grid logo tutorial image (an interlocking cube mark in an orange-pink gradient and purple, plus a pencil sketch of it). Added alongside round 2, which was not deleted.
+
+**Done** (`branding/concepts/isometric/`, generated SVG; banners also 1920x1080 PNG)
+- Generator: session scratchpad `gen_brand3.py` + `iso.py` (a small voxel engine: unit cubes, 30° projection, face culling, painter's sort; also a line renderer that skips seams between coplanar faces, and a separate-blocks renderer). Not saved in the repo.
+- `marks/`: four original voxel marks; the reference shape was not copied.
+  - `tee`: a T whose top is a cross, so it reads as a T from both sides.
+  - `triad`: three Ts turning round an empty centre, filling a hexagon.
+  - `block`: a 7x7x7 cube with a T cut into each visible face.
+  - `stack`: the tee built from separate blocks (packages composing a system).
+  - Each in five colourways: ember (gold-orange top, orange-pink gradient left, violet right), blue (existing Tanix blues), crimson (crimson with teal, from round 2), gold, and line (ink outlines on white).
+- `lockups/`: four horizontal and three stacked lockups with the round-2 TANIX wordmark.
+- `banners/`: `01` ember tee on a violet isometric grid; `02` blueprint, the block as a hatched line drawing on isometric paper; `03` blue triad glowing on navy; `04` loose crimson blocks assembling into the stacked tee.
+- Design canvas: new board "Tanix isometric concepts" (`TanixIsometric.dc.html`) next to the round-2 board.
+
+**Status:** checked at full size only. At small sizes, browser downscaling can show faint seams between the cube faces in the flat colourways. If a mark is chosen, the final file should merge coplanar faces into single paths. Nothing wired in. Not committed.
+
+**Next:** user picks a mark from round 2 or 3; then make a merged-path production SVG, test at 16-32 px, and apply it to the logo, Plymouth, GRUB theme, installer branding, wallpapers and `docs/branding.md`.
+
+## 2026-11-19: triad chosen, production files
+
+**Request:** the user picked "Triad" from the isometric round to develop further.
+
+**Done** (`branding/triad/`, see its README)
+- **Seam-free geometry:** `src/isomerge.py` splits every visible face into isometric lattice triangles, paints them far to near, then traces merged outlines. Each colourway is now three paths, one per face direction, which fixes the hairline seams the round-3 files showed when scaled down.
+- `mark/` (tight viewBox): ember, blue, crimson, gold, line, line-white, mono-ink, mono-white (faces separated by knocked-out lines), solid-ink, solid-white (silhouette).
+- `app/`: tiles in ember/violet, blue/navy and ink/paper (SVG plus 1024/512/180 PNG); favicon (SVG, 16-64 PNG, `favicon.ico`).
+- `motion/`: animated SVG.
+  - `spin-ember` and `spin-blue` turn 120° while the shading follows. The shape is 3-fold symmetric about the view axis, so the loop is seamless; checked with captured frames.
+  - `glow-ember` keeps the shape still while the light cycles. Both are boot-splash candidates.
+- `lockups/`: 5 horizontal (including mono ink and mono white on transparent) and 3 stacked, with the existing TANIX wordmark.
+- `size-test.png`: 16-128 px in six colourways. It reads as a pinwheel at 16 px; solid ink is cleanest there.
+  - A chunkier "small" variant (3-cube Ts) was tried and dropped: its arms merge into a blob.
+- Generator saved in `src/` (`python3 src/triad.py .` regenerates the SVGs; verified identical). PNG exports are not scripted.
+- Design canvas: new board "Tanix triad" (`TanixTriad.dc.html`).
+
+**Status:** nothing wired in (`modules/tanix/assets/tanix-logo.svg`, Plymouth, GRUB, installer branding unchanged). Not committed. Rounds 2 and 3 in `branding/concepts/` and the old `icon/concepts/` are still on disk.
+
+**Next:** on the user's go-ahead, apply the triad: replace `tanix-logo.svg`, build a Plymouth theme from the spin, then do the GRUB theme, installer branding and wallpapers, and update `docs/branding.md`. Decide whether to prune the unchosen concepts before committing.
+
+## 2026-11-19: triad applied to the system
+
+**Request:** "Yes, apply it" (apply the triad to the Tanix logo and boot splash).
+
+**Choice (mine):** the triad is applied in the system's existing blues ("frost": the old cube's exact colours), not the ember colourway, so it matches the accent colour, installer sidebar, icon themes and Hyprland colours. It also keeps the Security Edition's red colour swap working. Switching to ember would mean recolouring the whole theme.
+
+**Done**
+- `branding/triad/src/tanix_assets.py` (new) writes into `modules/tanix/assets/`:
+  - `tanix-mark.svg`: the mark, transparent. It feeds the installer's product logo and the stock Plymouth logo.
+  - `tanix-logo.svg`: the same squircle tile, with the cube swapped for the triad. It is the system icon `tanix` and the installer icon and slideshow image.
+  - Wallpapers: the centre cube in `tanix-dark.svg` and `tanix-light.svg` is replaced by the triad; the faint wire-cube grid is kept.
+  - `plymouth/triad-a.svg`, `plymouth/triad-b.svg`: flat-colour frames centred on the turning axis.
+- New Plymouth theme `tanix` (`assets/plymouth/tanix.plymouth` and `tanix.script`, packaged in `default.nix` as `plymouthTheme`, set with `boot.plymouth.theme`):
+  - The triad turns 120° every 1.5 s while frame b fades in over a, so the loop has no jump.
+  - Background is navy; the Security Edition gets the same red swap as its wallpaper.
+  - It shows a password prompt with `*` bullets (for encrypted disks) and status messages.
+- `docs/branding.md` and `branding/triad/README.md` updated.
+- GRUB boot menu deliberately untouched: it is plain white on black at the user's request (2026-11-16).
+
+**Verified on the builder** (started for this, stopped afterwards)
+- ISO config: `boot.plymouth` is enabled with theme `tanix`.
+- ISO initrd builds. NixOS rewrote the theme's paths to its initrd store path, and `script.so` plus the `label-*` text plugins are included.
+- Wallpapers (dark, light, security) and the icon render correctly with resvg, the build's renderer.
+- `./scripts/check-desktops.sh`: all 7 choices evaluate.
+
+**Not verified**
+- The splash on screen: no ISO was built or booted. The Plymouth script was not run, so a script-language mistake would only show at boot. Plymouth then falls back to text.
+- The password prompt. The Security Edition's red splash (not built, only evaluated).
+- Installed systems don't enable Plymouth (`main.py` has no Plymouth setting), so the splash appears on the ISO only.
+- `docs/screenshots/` still show the old cube.
+
+**Status:** not committed.
+
+**Next:** build the ISO and boot it in Fusion to see the splash, wallpaper and installer. Decide whether installed desktop editions should enable Plymouth (`boot.plymouth.enable` plus quiet boot). Then retake the screenshots and commit.
+
+## 2026-11-20: boot test of the triad branding, Tanix Minimal Skue icon theme
+
+**Requests:** "Yes, boot it" (build the ISO and see the splash in Fusion). Mid-task: "Also use skue icon theme too", then "i mean skue icon is available in Downloads folder".
+
+**Done**
+- **Icon theme:** installed the user's own theme from `~/Downloads/tanix-minimal-skue.tar.gz` as `modules/tanix/assets/icons/tanix-minimal-skue/` ("Tanix Minimal Skue").
+  - It has 16 icons under 31 names. Compared with the other themes it adds Ark, Elisa, KDE Connect, System Monitor and `start-here` (the launcher button).
+  - Audited before use: paths stay inside its folder, symlinks are internal, and the SVGs have no scripts, external links, filters or masks.
+  - Added `"tanix-minimal-skue"` to `tanix.desktop.iconTheme` (`plasma.nix`). The default stays `tanix-minimal-3d`; the user did not say to change it. `docs/branding.md` updated.
+  - I had started drawing my own skeuo theme before the user's clarification; that draft was deleted.
+- Restarted the ISO build so it included the theme, then built it, about 3.0 GB.
+- Booted the ISO in Fusion (fresh `tanix-test` VM) with a screenshot about every second.
+- Screenshots saved to `docs/screenshots/`: `triad-boot-splash.png`, `triad-installer-welcome.png`, `skue-icons-live.png`.
+
+**Seen on screen**
+- **Boot splash:** Plymouth theme `tanix` shows the triad on navy, centred, with one frame caught mid-turn and the blend working. It is visible for about 2 s, because the live ISO boots fast.
+- **Live session:** the triad wallpaper, and the installer sidebar logo and welcome tile in the triad.
+- **Skue theme:** switching the live session to it (`plasma-changeicons tanix-minimal-skue` via KRunner) changed the dock and the launcher button to Skue icons.
+
+**Noticed, not changed**
+- Between Plymouth and the desktop, Plasma's own loading screen (KSplash) is the stock black one. Not branded yet.
+- The live session's first frames show Plasma's stock wallpaper until the Tanix setup script runs (unchanged behaviour).
+
+**Not verified:** the password prompt, the Security Edition's red splash, an install (installed systems still don't enable Plymouth), and the Skue icons at real dock sizes beyond this screenshot.
+
+**Status:** VM stopped; builder stopped. Not committed.
+
+**Next:** decide whether Skue becomes the default and whether to brand KSplash; then commit.
+
+## 2026-11-20: Skue is the default icon theme
+
+**Request:** "Yes, make default" (Tanix Minimal Skue as the default icon theme).
+
+**Done**
+- `modules/tanix/plasma.nix`: `tanix.desktop.iconTheme` now defaults to `"tanix-minimal-skue"`; the header comment and option description list Skue first. Minimal 3D and Minimal stay installed and selectable.
+- `docs/branding.md` and `docs/features.md` updated to match.
+
+**Verified:** on the builder (started for this and stopped afterwards), the ISO config evaluates to `tanix-minimal-skue`, and `check-desktops.sh plasma6 security` both evaluate.
+
+**Not verified:** no ISO was rebuilt. The live-session test on 2026-11-20 already showed the Skue icons working after a manual switch. The first-login autostart that applies the default (`plasma-changeicons`) is unchanged code, so the new default should apply the same way, but that hasn't been seen on screen. Existing users keep whatever theme they already have.
+
+**Status:** not committed.
+
+## 2026-11-20: ISO rebuilt with the Skue default
+
+**Request:** "can we test it" (the Skue default), then "thats it for now".
+
+**Done:** `./scripts/build-iso.sh` rebuilt `~/Workspace/FusionVMs/tanix/tanix-26.05.20261113.f1e5c35-aarch64-linux.iso` (3.0 GB, 00:17) with `iconTheme` defaulting to `tanix-minimal-skue`. Booted it in a fresh Fusion `tanix-test` VM.
+
+**Not verified:** the user ended the session before the live desktop was screenshotted, so the Skue default has still not been seen on screen. When stopped, the VM was already powered off.
+
+**Status:** VM off (folder `~/Workspace/FusionVMs/tanix/vm` kept), builder stopped. Nothing committed: triad branding, Plymouth theme, Skue theme and default, screenshots all pending a commit.
+
+**Next:** boot the ISO and confirm Skue icons appear without a manual switch; brand KSplash; decide on Plymouth for installed systems; commit.
+
+## 2026-11-20: disk cleanup
+
+**Request:** "Yes, clean up" (after the user asked what this work takes on disk).
+
+**Done**
+- Builder: `nix-collect-garbage -d` (root and user) freed 23.4 GB; store disk 35 GB -> 11 GB used. Builder stopped. The next build re-downloads its tools.
+- Deleted test VM folder `~/Workspace/FusionVMs/tanix/vm` (`rm -rf`, not `vmrun deleteVM`) and its Fusion `vmInventory` entry (backup in the session scratchpad).
+
+**Kept:** both ISOs in `~/Workspace/FusionVMs/tanix` (desktop 3.0 GB with the Skue default, server 528 MB), `FusionVMs/Templates`, the `clab` machine.
+
+**Note:** OrbStack still listed `tanix-builder` at 28.1 GB right after; it returns freed space to macOS gradually.
+
+## 2026-11-22: Skue icons for the remaining apps
+
+**Request:** "Create more app icons that would be helpfull to replace default apps on live and first install".
+
+**Done**
+- Listed every launcher entry on the ISO (evaluated `environment.systemPackages` on the builder, fetched the packages, read their `.desktop` files). 14 visible apps still used Breeze icons.
+- `branding/skue-extras/gen_skue_extras.py` draws 14 new icons in the Skue recipe (the theme's own tray, well and gloss gradients, Qt SVG Tiny only) and writes them plus 25 alias symlinks into `modules/tanix/assets/icons/tanix-minimal-skue/scalable/apps/`. Never replaces the theme's original files.
+  - `calamares` (Install System: arrow onto a drive with the triad label; alias `system-installer`), `gparted` (partitioned platter), `partitionmanager` (drive with a resizable partition bar), `filelight` (sunburst), `hwinfo` (Info Center: chip with an "i"), `help-browser` (lifebuoy), `kmenuedit` (menu card and pencil), `kwalletmanager` (leather wallet with cards), `nix-snowflake` (the "NixOS Manual" entry: a Tanix-blue book with the triad), `preferences-desktop-emoticons` (smiley), `org.kde.qrca` (QR code with scan line), `tools-report-bug` (ladybird, crash viewer), `htop` (+ `btop`: terminal with bars), `text-editor-code` (+ `helix`, `gvim`, `vim`: dark editor window). `xterm-color_48x48` links to the terminal icon.
+- Checked renders at 64/48/32/22/16 px with resvg. No broken symlinks.
+- Design canvas: new board "Skue: more apps" (`TanixSkueExtras.dc.html`).
+- `docs/branding.md` updated.
+
+**Note:** `nix-snowflake` is the NixOS logo's icon name. In Tanix only the manual's launcher uses it (os-release LOGO is `tanix`), so it is drawn as a manual. Only the Skue theme has these; Minimal 3D and Minimal still fall back to Breeze for them.
+
+**Not verified:** not seen in Plasma (no ISO rebuilt); Qt's renderer is assumed to match resvg as with the theme's other icons. Builder stopped. Nothing committed.
+
+## 2026-11-22: more Skue app icons and menu bar icons
+
+**Request:** "Create and add more, also add for menu bar icons too".
+
+**Done**
+- `branding/skue-extras/gen_skue_more.py`: 19 more app icons, generic objects (no app logos copied) for apps people commonly add: `internet-mail`, `office-calendar`, `multimedia-video-player`, `libreoffice-writer` (also the LibreOffice start centre and OnlyOffice), `libreoffice-calc`, `libreoffice-impress`, `applications-graphics` (Krita, GIMP, KolourPaint), `inkscape`, `internet-chat` (NeoChat, Telegram, Signal, Discord, Element…), `applications-games` (Steam, Lutris, Heroic…), `kdenlive`, `com.obsproject.Studio` (+ Kamoso), `ktorrent` (+ qBittorrent, Transmission), `keepassxc` (+ Bitwarden), `kclock`, `kweather`, `skanpage`, `krdc` (+ Remmina, RustDesk), `virt-manager` (+ Boxes, VirtualBox). Plus about 130 aliases pointing popular app ids (Chrome, Brave, VS Code, Zed, Spotify, Alacritty, kitty, Nautilus, Evince…) at the matching existing Skue icon. Never replaces a real file.
+- `branding/skue-extras/gen_skue_status.py`: 74 menu bar status icons in a new `scalable/status` folder (Size 22, Context Status), with -symbolic aliases (246 files and links). Names taken from the Plasma 6.6.6 sources (plasma-pa `AudioIcon::forVolume`, plasma-nm `connectionicon.cpp` + `"-symbolic"` in the panel, bluedevil, notifications and clipboard applets, powerdevil `BatteryIcon.qml` levels 000–100 with `-charging`, speedometer/power profiles, night light `redshift-status-*`, discover `update-*`, media controller). Monochrome via KDE's colour-scheme stylesheet, with a soft shadow and top gloss.
+- `index.theme`: `Directories=scalable/apps,scalable/status`, new `[scalable/status]` section, and `FollowsColorScheme=true` (was false; needed so the tray icons take the panel's colour; the full-colour app icons have no stylesheet, so they are unaffected).
+- `gen_skue_extras.py` made importable (writing moved under `__main__`).
+- Rendered and checked: app icons at full size; status icons on a light bar and on Tanix navy. No broken links. Canvas board "Skue: more apps" extended. `docs/branding.md` updated.
+
+**Not verified:** nothing seen in Plasma (ISO not rebuilt). In particular whether the tray picks the Skue status icons over Breeze's (should, since the current theme is searched before inherited ones) and how the shadow/gloss read at 22 px on the real panel. Not drawn: battery `-profile-*` variants, `-locked` Wi-Fi (aliased to unlocked), input-device batteries. Builder stopped. Nothing committed.
+
+## 2026-11-22: Tanix Glass icon theme
+
+- User asked for icons in the style of a glassy UI shot (pale frosted discs, coloured rim, thin line glyph) for every required or suitable icon, at the same quality.
+- New theme `modules/tanix/assets/icons/tanix-glass/` ("Tanix Glass"), drawn entirely by `branding/glass-icons/gen_glass.py` (args: Skue theme folder, Glass theme folder).
+  - 49 app icons, the same set as Skue's real files: a tinted disc (10 tints) in a white bevel and groove, a rim gradient that is tinted at the sides and white at the top and bottom, a sheen, a soft shadow, and an original thin line glyph (scaled 0.84, white emboss underneath). The launcher uses the Tanix triad recoloured deep blue so it shows on a pale disc.
+  - All 346 Skue alias links mirrored; the script fails if Skue gains a real icon Glass does not draw.
+  - 74 tray icons: `gen_skue_status.py` now has a glass style (`TANIX_TRAY_STYLE=glass`): frosted fill with a rim and sheen for objects, no drop shadow on lines, accents and battery levels solid. The Skue output is byte-identical (checked with diff).
+- `plasma.nix`: `tanix-glass` added to the `tanix.desktop.iconTheme` enum; default stays `tanix-minimal-skue`.
+- `docs/branding.md` updated. Canvas board "Tanix Glass icons" added (artifact version 23).
+- Previews are rendered with resvg only. Not yet seen in Plasma; ISO not rebuilt. Nothing committed.
+
+## 2026-11-22: Tanix Glass is the default icon theme
+
+- User chose Tanix Glass as the default. `plasma.nix`: `tanix.desktop.iconTheme` default is now `"tanix-glass"` (header comment and option description updated). Skue, Minimal 3D, Minimal and Breeze stay selectable.
+- `docs/branding.md` and `docs/features.md` updated to name Glass as the default.
+- Not built or booted: the ISO still carries the Skue default until the next build. Nothing committed.
+
+## 2026-11-22: Export of all Claude Desktop work
+
+- User asked for every asset and artifact made in Claude Desktop, in one zip on their Mac. Wrote `~/Downloads/claude-desktop-export-2026-11-22.zip` (186 MB, 4,701 files; `unzip -t` passes).
+  - `artifacts/`: all 13 published artifacts, one folder each, named by title. The three canvases (Myde Vibe App Icons, LORVEN Brand Identity, Details mockups) include every board, `canvas.json`, and all uploaded assets (171 for Myde, 1 font for LORVEN, none for Details), with `/_blob/<id>` links rewritten to local `assets/` paths. Boards still need claude.ai's `support.js` for the canvas view.
+  - `repos/`: working copies, including uncommitted work, of `my-vibe-apps-mono`, `ekagra` and `khoop`. Files ignored by .gitignore and `.git` history are left out; khoop's `references/` folder (third-party marketing images) is left out too.
+  - `README.md` at the top of the zip lists every artifact with its link.
+- This replaces the earlier `~/Downloads/tanix-design-export-2026-11-22.zip`, which only covered Tanix. That file was left in place.
+- Built with `scratchpad/exporttools/assemble.py` (session scratchpad, not kept). Nothing committed.
+
+## 2026-11-23: security audit of the Cloudflare R2 upload plan
+
+- Asked for "the Cloudflare security audit" (via another session). Nothing live is on Cloudflare: `kanthi.in` is on GoDaddy DNS and GitHub Pages, and there's no Workers/Pages project, wrangler login or connector. The parent session chose an audit of this app's R2 ISO-upload plan, by reading the code only.
+- Wrote `docs/security-audit-r2.md`: 8 findings ranked by severity, each with evidence and a fix.
+  - Medium: actions pinned by tag, not SHA; R2 token scope unspecified in the docs; repo-level secrets usable from any branch (use a GitHub Environment limited to `v*` tags); `.sha256` sits next to the ISO, so it can't detect tampering (add attestation or a signature).
+  - Low: no `permissions:` block; public `r2.dev` bucket; no `concurrency:` group.
+  - Info: upload checksums turned off.
+- No secrets were found in the files or the git history. No Cloudflare account was touched. `build-iso.yml` and `docs/building.md` are unchanged (the fixes are proposed, not applied). Nothing committed.

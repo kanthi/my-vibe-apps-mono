@@ -19,7 +19,7 @@ All of it lives in `modules/tanix/`, which the installer copies to `/etc/nixos/t
 
 - Tanix wallpaper on the **SDDM login screen** (Breeze theme override) and the **lock screen**.
 - Tanix blue as the Plasma **accent colour** (`tanix.branding.accentColor`), on stock Breeze.
-- **Tanix icon themes**: Tanix Minimal 3D is the default, Tanix Minimal (flat) is installed alongside; both cover the everyday apps and fall back to Breeze. Option `tanix.desktop.iconTheme` (`tanix-minimal-3d`, `tanix-minimal`, `breeze`). Applies to every Plasma system: the live session, KDE Plasma and the Security Edition.
+- **Tanix icon themes**: Tanix Glass (frosted glass discs with thin line glyphs, including the menu bar icons) is the default; Tanix Minimal Skue (skeuomorphic), Tanix Minimal 3D and Tanix Minimal (flat) are installed alongside. All cover the everyday apps and fall back to Breeze. Option `tanix.desktop.iconTheme` (`tanix-glass`, `tanix-minimal-skue`, `tanix-minimal-3d`, `tanix-minimal`, `breeze`). Applies to every Plasma system: the live session, KDE Plasma and the Security Edition.
 - Extra apps: KCalc, Filelight, KDE Partition Manager. Plasma already brings Konsole, Dolphin, Kate, Ark, Gwenview, Okular and Spectacle; the installer adds Firefox.
 - **Flatpak with Flathub**, browsable in Discover (Plasma adds Discover when Flatpak is on). A one-shot service adds the Flathub remote once the network is up.
 - Switches: `tanix.desktop.extras.enable` (apps and Flatpak), `tanix.desktop.extras.flatpak`. The live ISO has Flatpak off.

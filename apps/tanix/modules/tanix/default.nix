@@ -88,10 +88,37 @@ let
     ln -s $out/share/icons/hicolor/256x256/apps/tanix.png $out/share/pixmaps/tanix.png
   '';
 
-  # Boot splash (Plymouth) logo.
+  # Boot splash (Plymouth) logo, for Plymouth themes that show one.
   plymouthLogo = pkgs.runCommand "tanix-plymouth-logo.png" { nativeBuildInputs = [ pkgs.resvg ]; } ''
     resvg --width 160 ${./assets/tanix-mark.svg} $out
   '';
+
+  # Boot splash (Plymouth) theme "tanix": the triad turning on the spot.
+  # The Security Edition gets the same red swap as its wallpaper.
+  security = cfg.wallpaper == "security";
+  plymouthTheme =
+    pkgs.runCommand "tanix-plymouth-theme"
+      {
+        nativeBuildInputs = [ pkgs.resvg ];
+      }
+      ''
+        dir=$out/share/plymouth/themes/tanix
+        mkdir -p $dir
+        for frame in a b; do
+          ${
+            if security then
+              "sed -e 's/#9DB5F8/#F2A0A8/g' -e 's/#5370D2/#B22234/g'"
+            else
+              "cat"
+          } ${./assets/plymouth}/triad-$frame.svg > triad-$frame.svg
+          resvg --width 220 triad-$frame.svg $dir/triad-$frame.png
+        done
+        substitute ${./assets/plymouth/tanix.plymouth} $dir/tanix.plymouth \
+          --replace-fail "@themeDir@" "$dir"
+        # Background: #0A1030 (navy), or #1A0608 for the Security Edition.
+        substitute ${./assets/plymouth/tanix.script} $dir/tanix.script \
+          --replace-fail "@bg@" "${if security then "0.102, 0.024, 0.031" else "0.039, 0.063, 0.188"}"
+      '';
 
   # The Tanix Plasma layout, written in Plasma's own desktop scripting
   # language and using only widgets that ship with Plasma:
@@ -237,6 +264,8 @@ in
 
         # Only takes effect where Plymouth is enabled.
         boot.plymouth.logo = plymouthLogo;
+        boot.plymouth.themePackages = [ plymouthTheme ];
+        boot.plymouth.theme = "tanix";
       }
 
       # KDE Plasma: wallpaper and (optionally) the Tanix layout
