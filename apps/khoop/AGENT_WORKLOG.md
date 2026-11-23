@@ -178,3 +178,83 @@ Work is in `/Users/king/Workspace/Repos/khoop`, not in this incubator tree. Noth
 ## 2026-11-14: .gitignore hardened
 
 Added ignore rules so the app stays clean after extraction from the incubator (repo-wide ignore pass). Added `build-artifacts/` (102 MB, was only ignored at the repo root) and `marketing/*.mp4` (about 25 MB of rendered demo videos; regenerate from `marketing/Khoop-demo.source.html`). No code changes.
+
+## 2026-11-20: Upgrade and compatibility suggestions (no code changes)
+
+User asked what could make Khoop better and more compatible. Reviewed the active Android app in `/Users/king/Workspace/Repos/khoop` (0.2.3, versionCode 8). Toolchain is AGP 8.7.3, Kotlin 2.0.21, Compose BOM 2024.10.01, Room 2.6.1, compile/target SDK 35, Health Connect `connect-client:1.1.0-alpha12`. The strap link only runs while a screen is open, and there is no CompanionDeviceManager, foreground service, or WorkManager. Suggestions given in chat:
+1. Raise the toolchain and target SDK 36 → 37, and handle the Android 17 RemoteViews memory limit for widgets.
+2. Background sync through CompanionDeviceManager plus a `connectedDevice` foreground service.
+3. Health Connect: stable SDK, background and history reads, change tokens, and the new record types.
+4. WHOOP 5.0/MG support.
+5. Open items from `suggestions.codex.md`.
+
+Nothing was adopted or edited. Waiting for the user to pick.
+
+## 2026-11-20: Suggestions applied in the private repo (0.3.0)
+
+Code changes are in `/Users/king/Workspace/Repos/khoop`, uncommitted. Nothing in this incubator folder changed except this note. That repo's `plan.md` 2026-11-20 entry covers: toolchain on SDK 37 and AGP 9.5.1, an opt-in background strap link (foreground service plus companion-device presence), Health Connect background, history, and change-token sync with a WorkManager job, a ring frame buffer, and a widget memory cap. Tests and lint pass, and the release APK builds. Not yet tested with a real strap. WHOOP 5.0/MG and database encryption are still open.
+
+## 2026-11-21: Glass UI redesign in the private repo (0.4.0)
+
+Work is in `/Users/king/Workspace/Repos/khoop`, not in this folder. On the user's request, the 0.3.0 tree there was committed first as `b879105`. Then a new default "Glass" skin was built from the user's glassmorphism references: aurora backdrop, frosted cards, a dot-band hero, colour-washed Effort and Rest panels, and a floating capsule tab bar. New code is in `app/src/main/java/com/khoop/ui/glass/` and `ui/layouts/GlassLayout.kt`. 111 tests pass, lint has 0 errors, and the signed `khoop-0.4.0-release.apk` builds. The redesign is checked on AVD `Khoop_4a_Pro` but is not committed. Full notes: the private repo's `plan.md`, 2026-11-21 entry. Nothing in this folder changed except this note.
+
+## 2026-11-21 (later): Strap battery fix and new app icon in the private repo
+
+Work is in `/Users/king/Workspace/Repos/khoop`, uncommitted on top of `1971ed5` (the Glass redesign commit).
+- Strap battery percentage now shows. The app reads the strap's command 26 reply at connect and every 5 minutes, and saves it. When the strap is offline, the last saved value is shown, marked "last".
+- New launcher icon chosen by the user: a photo-style generic strap loop over the aurora. The old dot-ring icon is backed up in `branding/icon-v1-dots/`.
+- Tests pass, lint has 0 errors, and the release APK builds. The icon is checked on the emulator. Battery is not yet checked with a real strap.
+
+Full notes: the private repo's `plan.md`. Nothing in this folder changed except this note.
+- Versioning rule from the user: releases now bump only the last digit. This build is 0.4.1 (versionCode 11), and `khoop-0.4.1-release.apk` builds signed.
+
+## 2026-11-21 (evening): Khoop 0.4.2 in the private repo
+
+Uncommitted in `/Users/king/Workspace/Repos/khoop`:
+- The Today hero now leads with live heart rate in a dot-matrix font while the strap streams (Option A from the mockup the user approved).
+- Add Device is hidden while a strap is connected.
+- Importing and Google Health sync now show a progress toast and an in-card result.
+- The sync was confirmed to be two-way, and the card copy now says so.
+
+Tests and lint pass, and the signed 0.4.2 release builds. Details are in that repo's `plan.md`. Nothing in this folder changed except this note.
+
+## 2026-11-21 (night): Khoop 0.4.3 in the private repo
+
+Uncommitted in `/Users/king/Workspace/Repos/khoop`:
+- The header strap button now has a battery ring, in four states: live, charging, low and offline (last saved).
+- The app now reads the strap's charging on/off events, with a rising-charge fallback.
+
+Tests and lint pass, and the signed 0.4.3 release builds. The ring states were checked on the emulator with debug preview flags. Charging has not been checked with a real strap. Details are in that repo's `plan.md`.
+
+## 2026-11-21 (late): Khoop 0.4.4 in the private repo
+
+Uncommitted in `/Users/king/Workspace/Repos/khoop`:
+- The Charge chip under the live heart rate is gone.
+- In its place is a centred day-range bar (low, high, resting and now) with dot-matrix end numbers, plus an effort line.
+- Labels are set in Space Mono (OFL) for a Nothing OS feel.
+
+Tests and lint pass, and the signed 0.4.4 release builds. Checked on the emulator.
+
+## 2026-11-21 (late, 2): Khoop 0.4.5 in the private repo
+
+Uncommitted: the Glass bottom tab bar now hides on scroll down and comes back on scroll up or on a tab change. Checked on the emulator. Tests and lint pass, and the signed 0.4.5 release builds.
+
+## 2026-11-21 (evening, 3): Khoop 0.4.1–0.4.6 committed in the private repo
+
+`/Users/king/Workspace/Repos/khoop` is pushed to private `kanthi/khoop`: `3faa928` (0.4.1–0.4.5) and `f671f51` (0.4.6).
+
+0.4.6 (versionCode 16) adds:
+- **Backup & Restore:** a real zip with the database, CSV tables, profile and manifest. Restore only adds missing rows. Checked on the emulator: 602 rows added, and a second restore added none.
+- **Charging fix:** "charging" no longer shows while the strap is worn. The rising-charge guess now compares command 26 readings only and needs a 2-point rise.
+- **Widgets:** six Nothing OS 5 style home-screen widgets on real saved data (Charge, Heart, Strap battery, Sleep, Effort, Today). The old faces showed fixed numbers.
+- **README:** emulator screenshots and the widget sheet.
+
+Tests and lint pass, and the signed 0.4.6 release builds.
+
+Open:
+- Many More catalog screens are still mock UIs.
+- The Coach screen (cloud AI keys) conflicts with the no-server rule. It needs a scope decision.
+- Widgets use an opaque plate rather than a transparent Lucent background.
+- The charging fix is not yet checked on a real strap.
+
+Nothing in this folder changed except this note.
