@@ -26,6 +26,7 @@ run_in_builder "
   cp assets/tanux-mark.svg \"\$TOP/SOURCES/\"
   cp assets/wallpapers/tanux-dark.svg \"\$TOP/SOURCES/\"
   cp assets/wallpapers/tanux-light.svg \"\$TOP/SOURCES/\"
+  tar -C assets/icons -czf \"\$TOP/SOURCES/tanux-minimal-skue.tar.gz\" tanux-minimal-skue
 
   for spec in rpm/*.spec; do
     echo \"==> Building \$spec\"

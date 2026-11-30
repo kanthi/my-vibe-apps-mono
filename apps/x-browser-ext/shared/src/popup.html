@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X to Eagle</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>X to Eagle</h1>
+      <button id="open-options" class="link-btn" type="button">Settings</button>
+    </header>
+
+    <main>
+      <div id="summary" class="muted">Scanning page for images…</div>
+      <div id="thumbs" class="thumbs"></div>
+
+      <label class="field">
+        <span>Eagle Folder</span>
+        <select id="folder">
+          <option value="">Default (Uncategorized)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Tags (comma-separated)</span>
+        <input id="tags" type="text" placeholder="x, design, reference" />
+      </label>
+
+      <button id="save-btn" class="primary" type="button" disabled>
+        Save to Eagle
+      </button>
+      <div id="status" class="status" role="status"></div>
+    </main>
+
+    <script src="eagle.js"></script>
+    <script src="storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

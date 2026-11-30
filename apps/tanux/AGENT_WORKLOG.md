@@ -127,3 +127,21 @@
 **Done:** deleted the test VMs `build/vm-server` (2.8 GB) and `build/vm` (only an ISO link left), and removed the "Tanux test server" entry from Fusion's `vmInventory` (backup in that session's scratchpad).
 
 **Kept:** `build/tanux-45-aarch64.iso`, `build/tanux-server-45-aarch64.iso`, `build/upstream` (1.3 GB of downloads, needed by the next build), `build/repo`.
+
+## 2026-11-29: KDEKute installation option (minimal KDE, Cutefish/macOS-style layout, Dark/Light global themes, Skue icons)
+
+**Request:** add an additional installation option called KDEKute in both Tanix and Tanux, based on the Cutefish-style desktop design language (similar to macOS), with both dark and light versions and `skue*` icons already active, built strictly from default minimal KDE without external extensions or plugins; keep existing `Desktop: KDE Plasma` unchanged; one `Desktop: KDEKute` choice (Dark default, Light Global Theme + wallpaper ready in System Settings); left window buttons (`XIA`).
+
+**Done**
+- **`assets/icons/tanux-minimal-skue/` + `rpm/tanux-icons-skue.spec`:** copied the `skue` icon theme (apps, `scalable/places/user-trash*`, and monochrome `scalable/status` tray icons, preserving all relative symlinks) and packaged it as `tanux-icons-skue` (`Name=Tanux Minimal Skue`). Updated `scripts/build-rpms.sh` to archive it into `$TOP/SOURCES/tanux-minimal-skue.tar.gz`.
+- **`rpm/tanux-desktop-kdekute.spec`:** new `noarch` RPM (conflicts `tanux-desktop-kde`, requires `tanux-backgrounds`, `tanux-icons-skue`, `plasma-workspace`, `systemd`). Installs `/usr/share/tanux/kdekute-layout.js` (slim 26 px top bar with `kicker` `tanux` icon + `appmenu` + `panelspacer` + `systemtray` + single-line `digitalclock`; centered floating 56 px bottom dock with `kickerdash` `start-here` + `icontasks` pinned to Dolphin/Konsole/Firefox (`org.mozilla.firefox.desktop`)/System Settings/Kate/KCalc + `marginsseparator` + `trash`), both `org.tanux.kdekute.dark` (`KDEKute Dark`, default) and `org.tanux.kdekute.light` (`KDEKute Light`) Plasma Look-and-Feel packages with `rsvg-convert` previews, `/usr/libexec/tanux-kdekute-setup` autostart, and `/etc/xdg/{kwinrc,kdeglobals,kscreenlockerrc,baloofilerc}` (`ButtonsOnLeft=XIA`, `Indexing-Enabled=false`).
+- **`rpm/tanux-release.spec`:** added `tanux-release-kdekute` (`VARIANT="KDEKute"`, `VARIANT_ID=kdekute`).
+- **`installer/editions.py`:** added `kdekute` ("Desktop: KDEKute", GRUB entry `Install Tanux: KDEKute`) right after `kde`, using a minimal Fedora 45 KDE Plasma package set (no KDE PIM/akonadi, Elisa, Gwenview, Okular, Baloo, KRdp, etc.). Existing `kde` edition (`tanux-desktop-kde`) left unchanged.
+- **Docs:** updated `README.md`, `docs/installer.md`, and `docs/branding.md`.
+
+**Verified (RPM build & Kickstart/DNF5 validation on `tanux-builder`, no ISO rebuilt or VM booted)**
+- `./scripts/build-rpms.sh`: built all 17 `noarch` `.fc45` RPMs into `build/repo/` including `tanux-icons-skue`, `tanux-desktop-kdekute`, and `tanux-release-kdekute`.
+- `./scripts/check-kickstarts.sh`: all 11 Kickstarts pass `ksvalidator -v F45` and DNF5 resolution cleanly (`desktop/kdekute`: 1,375 packages vs `desktop/kde`: 2,212 packages).
+- **Not verified at runtime:** ISO rebuild (`./scripts/build-iso.sh`) and VM install/login test of `Install Tanux: KDEKute`. Nothing committed.
+
+**Follow-up (2026-11-29):** during the Tanix VMware Fusion install test, `plasma-apply-lookandfeel --resetLayout` alone rendered the single-line clock cleanly whereas a second `evaluateScript` call right after it stacked date below time. Removed the redundant `busctl ... evaluateScript` call in `rpm/tanux-desktop-kdekute.spec` and rebuilt/validated RPMs and Kickstarts. Nothing committed.

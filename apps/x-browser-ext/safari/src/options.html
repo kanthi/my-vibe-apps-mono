@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X to Eagle — Settings</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+        font-size: 14px;
+      }
+      body {
+        max-width: 540px;
+        margin: 32px auto;
+        padding: 0 16px;
+      }
+      label {
+        display: block;
+        margin-bottom: 14px;
+      }
+      label span {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      input[type="text"],
+      input[type="url"] {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+        border-radius: 6px;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        font: inherit;
+      }
+      .checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .checkbox span {
+        margin: 0;
+        font-weight: normal;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      button {
+        padding: 8px 14px;
+        border-radius: 6px;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        cursor: pointer;
+        font: inherit;
+      }
+      button.primary {
+        background: #0284c7;
+        border-color: #0284c7;
+        color: #fff;
+        font-weight: 600;
+      }
+      #status {
+        margin-top: 12px;
+        min-height: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>X to Eagle Settings</h1>
+
+    <label>
+      <span>Eagle API URL</span>
+      <input id="eagleApiUrl" type="url" placeholder="http://localhost:41595" />
+    </label>
+
+    <label>
+      <span>Default Eagle Folder ID (optional)</span>
+      <input id="defaultFolderId" type="text" placeholder="Leave blank for Uncategorized" />
+    </label>
+
+    <label>
+      <span>Default Tags (comma-separated)</span>
+      <input id="defaultTags" type="text" placeholder="x, reference" />
+    </label>
+
+    <label class="checkbox">
+      <input id="autoTagHandle" type="checkbox" />
+      <span>Automatically add X author handle as a tag</span>
+    </label>
+
+    <label class="checkbox">
+      <input id="showInlineButton" type="checkbox" />
+      <span>Show inline "Eagle" button on X posts with images</span>
+    </label>
+
+    <div class="actions">
+      <button id="save" class="primary" type="button">Save Settings</button>
+      <button id="test" type="button">Test Eagle Connection</button>
+    </div>
+    <div id="status" role="status"></div>
+
+    <script src="eagle.js"></script>
+    <script src="storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

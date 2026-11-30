@@ -79,9 +79,14 @@ in
         environment.etc."xdg/kdeglobals".text = ''
           [General]
           AccentColor=${branding.accentColor}
+          ${lib.optionalString config.tanix.kdekute.enable "ColorScheme=BreezeDark"}
 
           [Icons]
           Theme=${iconTheme}
+          ${lib.optionalString config.tanix.kdekute.enable ''
+
+          [KDE]
+          LookAndFeelPackage=org.tanix.kdekute.dark''}
         '';
 
         environment.systemPackages = [ iconThemes ];

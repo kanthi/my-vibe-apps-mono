@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Obsidian Clipper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Obsidian Clipper</h1>
+      <button id="open-options" class="link-btn" type="button">Settings</button>
+    </header>
+
+    <main>
+      <div id="kind" class="badge">Scanning page…</div>
+
+      <label class="field">
+        <span>Note Title</span>
+        <input id="title" type="text" placeholder="Note title" />
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Folder</span>
+          <input id="folder" type="text" placeholder="Clippings/Web" />
+        </label>
+        <label class="field">
+          <span>Tags</span>
+          <input id="tags" type="text" placeholder="clipping, x-post" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Markdown Preview</span>
+        <textarea id="preview" rows="9" spellcheck="false"></textarea>
+      </label>
+
+      <div class="actions">
+        <button id="save-btn" class="primary" type="button" disabled>
+          Save to Obsidian
+        </button>
+        <button id="copy-btn" type="button" disabled>Copy MD</button>
+      </div>
+
+      <div id="status" class="status" role="status"></div>
+    </main>
+
+    <script src="markdown.js"></script>
+    <script src="obsidian.js"></script>
+    <script src="storage.js"></script>
+    <script src="extractor.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -162,8 +162,12 @@ let
     for attempt in $(seq 1 30); do
       sleep 2
       if ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-wallpaperimage ${wallpaper}; then
+        ${lib.optionalString config.tanix.kdekute.enable ''
+          ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-lookandfeel -a org.tanix.kdekute.dark --resetLayout || true
+          ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-wallpaperimage ${wallpaper} || true
+        ''}
         ${pkgs.kdePackages.plasma-workspace}/libexec/plasma-changeicons ${config.tanix.desktop.iconTheme} || true
-        ${lib.optionalString desktopCfg.macLayout ''
+        ${lib.optionalString (!config.tanix.kdekute.enable && desktopCfg.macLayout) ''
           ${pkgs.systemd}/bin/busctl --user call org.kde.plasmashell /PlasmaShell \
             org.kde.PlasmaShell evaluateScript s "$(cat ${plasmaLayoutScript})" || true
         ''}
@@ -191,6 +195,7 @@ in
   imports = [
     ./base.nix
     ./plasma.nix
+    ./kdekute.nix
     ./hyprland.nix
     ./server.nix
     ./security.nix

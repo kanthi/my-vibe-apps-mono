@@ -1,0 +1,14 @@
+{
+  "name": "obs-browser-ext",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Clip X posts and any web page as clean Markdown into Obsidian.",
+  "scripts": {
+    "sync": "node scripts/sync.js",
+    "test": "node scripts/sync.js && node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

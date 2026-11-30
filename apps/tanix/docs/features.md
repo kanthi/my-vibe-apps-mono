@@ -24,6 +24,15 @@ All of it lives in `modules/tanix/`, which the installer copies to `/etc/nixos/t
 - **Flatpak with Flathub**, browsable in Discover (Plasma adds Discover when Flatpak is on). A one-shot service adds the Flathub remote once the network is up.
 - Switches: `tanix.desktop.extras.enable` (apps and Flatpak), `tanix.desktop.extras.flatpak`. The live ISO has Flatpak off.
 
+## KDEKute (`kdekute.nix`, layout in `assets/kdekute-layout.js`)
+
+A minimal KDE Plasma 6 desktop styled after Cutefish and macOS, built strictly from stock Plasma components (no external extensions, widgets, or plugins):
+
+- **Minimal Plasma**: same base exclusions as the Security Edition (no Elisa, Gwenview, Okular, KHelpCenter, KRdp, browser integration, extra wallpapers, virtual keyboard, video thumbnails, Dolphin plugins, Orca, KDE PIM, Baloo indexing, or extra Flatpak/Discover overhead), while keeping Dolphin, Konsole, Kate, Ark, Spectacle, KCalc, and Firefox.
+- **Layout**: slim 26 px top bar (`org.kde.plasma.kicker` with `tanix` icon, `org.kde.plasma.appmenu`, spacer, system tray, single-line `org.kde.plasma.digitalclock`), centered floating bottom dock (`org.kde.plasma.kickerdash` Application Dashboard with `start-here`, `org.kde.plasma.icontasks` pinned to Dolphin/Konsole/Firefox/System Settings/Kate/KCalc, separator, `org.kde.plasma.trash`), and left window buttons (`ButtonsOnLeft=XIA`).
+- **Dark & Light Global Themes + Skue icons**: defaults to `tanix-minimal-skue` icons (including `user-trash` / `user-trash-full` in `scalable/places/`) and installs both `KDEKute Dark` (`org.tanix.kdekute.dark`, active by default) and `KDEKute Light` (`org.tanix.kdekute.light`) under `/share/plasma/look-and-feel/` so switching in System Settings > Global Theme flips colors, Plasma panel theme, and Tanix dark/light wallpapers while preserving the Skue icons and KDEKute layout.
+- Switch: `tanix.kdekute.enable = true;`.
+
 ## Hyprland (`hyprland.nix`, configs in `assets/hyprland/`)
 
 - A full Tanix `hyprland.conf`: gaps, rounding, blur, animations, Tanix border colours.

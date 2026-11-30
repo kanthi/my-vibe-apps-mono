@@ -9,7 +9,7 @@ Sibling project: [Tanux](../tanux/), the Fedora-based distro. The two are indepe
 ## What you get
 
 - **Live session and installer in one ISO.** It boots into KDE Plasma without touching the disk; the graphical installer (Calamares) opens on top.
-- **A choice of system in the installer.** KDE Plasma, Hyprland, four servers (minimal, web with Caddy, containers with Podman, database with PostgreSQL), or the Security Edition (a minimal, hardened KDE with tool categories laid out like Kali's; the tools are still to be chosen).
+- **A choice of system in the installer.** KDE Plasma, KDEKute (minimal KDE with a Cutefish/macOS-style layout, Dark/Light global themes, and Skue icons), Hyprland, four servers (minimal, web with Caddy, containers with Podman, database with PostgreSQL), or the Security Edition (a minimal, hardened KDE with tool categories laid out like Kali's; the tools are still to be chosen).
 - **Tanix Server ISO** (528 MB, text only). Its boot menu offers the server type (Minimal, Web, FTP, Containers, or Custom with a checklist); a short text installer asks for the disk, host name and user, then installs. Software is downloaded during the install. See [docs/server-iso.md](docs/server-iso.md).
 - **A shared base on every system.** Everyday command-line tools, zsh with starship, flakes on, weekly clean-up, zram, optional nightly upgrades (on for servers). See [docs/features.md](docs/features.md).
 - **A Tanix desktop.** KDE Plasma arranged with a menu bar on top and a dock at the bottom, built only from stock Plasma parts.

@@ -1,5 +1,5 @@
---- a/modules/nixos/main.py	2026-11-17 21:51:01
-+++ b/modules/nixos/main.py	2026-11-17 21:51:01
+--- a/modules/nixos/main.py	2026-11-29 19:33:00.426839938 +0530
++++ b/modules/nixos/main.py	2026-11-29 19:33:01.315101480 +0530
 @@ -31,6 +31,8 @@
    imports =
      [ # Include the results of the hardware scan.
@@ -9,7 +9,7 @@
      ];
  
  """
-@@ -231,6 +233,97 @@
+@@ -231,6 +233,107 @@
  
  """
  
@@ -32,6 +32,16 @@
 +        )
 +    return cfgmisc
 +
++
++cfgkdekute = """\
++  # Tanix KDEKute: minimal KDE Plasma with Cutefish/macOS-style layout,
++  # Tanix Minimal Skue icons, and Dark/Light global themes in System Settings.
++  services.xserver.enable = true;
++  services.displayManager.sddm.enable = true;
++  services.desktopManager.plasma6.enable = true;
++  tanix.kdekute.enable = true;
++
++"""
 +
 +cfghyprland = """\
 +  # Enable the Hyprland Wayland compositor, started through UWSM so that
@@ -107,7 +117,7 @@
  cfgkeymap = """\
    # Configure keymap in X11
    services.xserver.xkb = {
-@@ -384,7 +477,7 @@
+@@ -384,7 +487,7 @@
      return proxyEnv
  
  def pretty_name():
@@ -116,7 +126,7 @@
  
  
  status = pretty_name()
-@@ -599,7 +692,7 @@
+@@ -599,7 +702,7 @@
      INSTALL_PROGRESS_END = 1.0
  
      global status
@@ -125,7 +135,7 @@
      libcalamares.job.setprogress(0.01)
  
      ngc_cfg = configparser.ConfigParser()
-@@ -761,7 +854,7 @@
+@@ -761,7 +864,7 @@
                          ),
                      )
  
@@ -134,7 +144,7 @@
      libcalamares.job.setprogress(0.03)
  
      cfg += cfgnetwork
-@@ -778,7 +871,7 @@
+@@ -778,7 +881,7 @@
          cfg += cfgnmapplet
  
      if gs.value("hostname") is None:
@@ -143,10 +153,12 @@
      else:
          catenate(variables, "hostname", gs.value("hostname"))
  
-@@ -826,7 +919,24 @@
+@@ -826,6 +929,25 @@
          cfg += cfglumina
      elif gs.value("packagechooser_packagechooser") == "budgie":
          cfg += cfgbudgie
++    elif gs.value("packagechooser_packagechooser") == "kdekute":
++        cfg += cfgkdekute
 +    elif gs.value("packagechooser_packagechooser") == "hyprland":
 +        cfg += cfghyprland
 +    elif gs.value("packagechooser_packagechooser") == "security":
@@ -159,16 +171,15 @@
 +        cfg += cfgserver + cfgservercontainers
 +    elif gs.value("packagechooser_packagechooser") == "server-database":
 +        cfg += cfgserver + cfgserverdatabase
- 
++
 +    cfg += cfgtanixupdates
 +    catenate(
 +        variables, "tanixautoupgrade", "false" if tanix_is_desktop() else "true"
 +    )
-+
+ 
      if (
          gs.value("keyboardLayout") is not None
-         and gs.value("keyboardVariant") is not None
-@@ -899,9 +1009,9 @@
+@@ -899,9 +1021,9 @@
  
      if (
          gs.value("packagechooser_packagechooser") is not None
@@ -180,7 +191,7 @@
  
      if gs.value("username") is not None:
          fullname = gs.value("fullname")
-@@ -914,13 +1024,13 @@
+@@ -914,13 +1036,13 @@
          if (
              gs.value("autoLoginUser") is not None
              and gs.value("packagechooser_packagechooser") is not None
@@ -196,12 +207,12 @@
          cfg += cfgfirefox
  
      # Check if unfree packages are allowed
-@@ -931,11 +1041,11 @@
+@@ -931,11 +1053,11 @@
  
      cfg += cfgpkgs
      # Use firefox as default as a graphical web browser, and add kate to plasma desktop
 -    if gs.value("packagechooser_packagechooser") == "plasma6":
-+    if gs.value("packagechooser_packagechooser") in ("plasma6", "security"):
++    if gs.value("packagechooser_packagechooser") in ("plasma6", "security", "kdekute"):
          catenate(
              variables, "pkgs", "\n      kdePackages.kate\n    #  thunderbird\n    "
          )
@@ -210,7 +221,7 @@
          catenate(variables, "pkgs", "\n    #  thunderbird\n    ")
      else:
          catenate(variables, "pkgs", "")
-@@ -964,7 +1074,7 @@
+@@ -964,7 +1086,7 @@
          pattern = "@@{key}@@".format(key=key)
          cfg = cfg.replace(pattern, str(variables[key]))
  
@@ -219,7 +230,7 @@
      libcalamares.job.setprogress(0.05)
  
      try:
-@@ -1044,7 +1154,30 @@
+@@ -1044,7 +1166,30 @@
      # Write the configuration.nix file
      libcalamares.utils.host_env_process_output(["cp", "/dev/stdin", config], None, cfg)
  

@@ -509,3 +509,38 @@ User asked whether the ISO can install offline: not yet (netinstall). Options an
   - Low: no `permissions:` block; public `r2.dev` bucket; no `concurrency:` group.
   - Info: upload checksums turned off.
 - No secrets were found in the files or the git history. No Cloudflare account was touched. `build-iso.yml` and `docs/building.md` are unchanged (the fixes are proposed, not applied). Nothing committed.
+
+## 2026-11-29: KDEKute installation option (minimal KDE, Cutefish/macOS-style layout, Dark/Light global themes, Skue icons)
+
+**Request:** add an additional installation option called KDEKute in both Tanix and Tanux, based on the Cutefish-style desktop design language (similar to macOS), with both dark and light versions and `skue*` icons already active, built strictly from default minimal KDE without external extensions or plugins; keep existing `Desktop: KDE Plasma` unchanged; one `Desktop: KDEKute` installer choice (Dark default, Light Global Theme + wallpaper ready in System Settings); left window buttons (`XIA`).
+
+**Done**
+- **Skue places icons (`branding/skue-extras/gen_skue_places.py`):** added `user-trash.svg` and `user-trash-full.svg` (plus aliases) under `modules/tanix/assets/icons/tanix-minimal-skue/scalable/places/` and registered `scalable/places` in `index.theme`. Rendered both at 128 px with `resvg` and visually checked.
+- **`modules/tanix/assets/kdekute-layout.js`:** stock Plasma 6 scripting layout with a slim 26 px top bar (`org.kde.plasma.kicker` with `tanix` icon, `org.kde.plasma.appmenu`, `panelspacer`, `systemtray`, single-line `org.kde.plasma.digitalclock` with `showDate=true`, `dateDisplayFormat=BesideTime`) and a centered floating pill bottom dock (`org.kde.plasma.kickerdash` with `start-here`, `org.kde.plasma.icontasks` pinned to Dolphin/Konsole/Firefox/System Settings/Kate/KCalc, `marginsseparator`, `org.kde.plasma.trash`).
+- **`modules/tanix/kdekute.nix`:** new option `tanix.kdekute.enable` (imported in `default.nix`). Excludes non-essential Plasma apps (matching `security.nix`: no Elisa, Gwenview, Okular, KHelpCenter, KRdp, Baloo, Orca, KDE PIM, or Flatpak/extras), adds `kcalc`, defaults `tanix.desktop.iconTheme = "tanix-minimal-skue"`, sets `variant_id = "kdekute"`, and builds two Plasma Look-and-Feel packages (`org.tanix.kdekute.dark` and `org.tanix.kdekute.light`) with `contents/defaults` (`ColorScheme=BreezeDark`/`BreezeLight`, `Theme=tanix-minimal-skue`, `Wallpaper Image=Tanix-dark`/`Tanix-light`, `ButtonsOnLeft=XIA`), `contents/layouts/org.kde.plasma.desktop-layout.js`, and `resvg`-rendered `contents/previews/preview.png`.
+- **`modules/tanix/default.nix` & `plasma.nix`:** when `tanix.kdekute.enable` is true, `/etc/xdg/kdeglobals` sets `ColorScheme=BreezeDark` and `LookAndFeelPackage=org.tanix.kdekute.dark`, and first-login autostart applies `org.tanix.kdekute.dark --resetLayout`, wallpaper, `tanix-minimal-skue` icons, and `kdekute-layout.js`. Existing `Desktop: KDE Plasma` layout and defaults remain untouched.
+- **Installer (`installer/`):** added `kdekute` ("Desktop: KDEKute") to `config/packagechooser.conf`, added the `kdekute` preview tile in `installer/default.nix`, and regenerated `installer/patches/tanix-installer.patch` cleanly against upstream `main.py` (`cfgkdekute`, `elif` branch, and `kate` in `("plasma6", "security", "kdekute")`).
+- **Docs:** updated `README.md`, `docs/installer.md`, and `docs/features.md`.
+
+**Verified (evaluation and derivation builds on `tanix-builder`, no ISO rebuilt or VM booted)**
+- `./scripts/check-desktops.sh`: all 8 choices (`plasma6`, `kdekute`, `hyprland`, `server`, `server-web`, `server-containers`, `server-database`, `security`) evaluate cleanly.
+- Evaluated NixOS `tanix.kdekute.enable = true` config (`variant=kdekute`, `iconTheme=tanix-minimal-skue`, `extras=false`, `kdeglobals`, `kwinrc`, `baloofilerc`) and built `tanix-kdekute-themes` (`org.tanix.kdekute.dark` and `.light`); visually inspected both preview PNGs and both rendered trash SVGs.
+- **Not verified at runtime:** ISO rebuild and VM boot/install test of `Desktop: KDEKute` (actual live Plasma 6 behavior of `kickerdash`, `appmenu`, `icontasks`, `trash`, and switching to `KDEKute Light` in System Settings). Nothing committed.
+
+## 2026-11-29: Live CD ISO built & KDEKute end-to-end install tested in VMware Fusion
+
+**Request:** "Test installation of live cd of Tanix in vmaware fusion".
+
+**Done & Verified (VMware Fusion, arm64)**
+- Rebuilt `~/Workspace/FusionVMs/tanix/tanix-26.05.20261113.f1e5c35-aarch64-linux.iso` (3.0 GB).
+- Booted the live ISO (`./scripts/fusion-vm.sh`): live KDE session (Tanix Glass icons, unchanged `Desktop: KDE Plasma` layout) and Tanix Calamares installer opened cleanly.
+- Selected `Desktop: KDEKute` on the System page (tile + description verified), erased the 30 GB NVMe disk, created test user `tanixt` / `TanixTest123`, and completed the full install (`All done.` in ~4 minutes).
+- Booted the installed disk (`./scripts/fusion-vm.sh disk`): SDDM showed the Tanix dark wallpaper and `Tanix Test`; logged into Plasma (Wayland).
+- Verified on the installed desktop:
+  - `/etc/os-release`: `NAME=Tanix`, `VARIANT=KDEKute`, `VARIANT_ID=kdekute`.
+  - `plasma-apply-lookandfeel --list`: includes `org.tanix.kdekute.dark` and `org.tanix.kdekute.light`.
+  - Dark mode (`org.tanix.kdekute.dark`): slim 26 px top bar with Tanix Triad menu icon, active Global Menu (`File Edit View Bookmarks Plugins Settings Help Search`), monochrome tray icons; floating bottom pill dock with Skue `start-here` Launchpad, Dolphin, Konsole, Firefox, System Settings, Kate, KCalc, and Skue `user-trash`; left window buttons (`XIA`); Konsole opens cleanly without zsh wizard.
+  - Light mode (`plasma-apply-lookandfeel -a org.tanix.kdekute.light --resetLayout`): switched cleanly to `Tanix-light` wallpaper, light translucent top bar (with dark monochrome tray icons), light floating dock with Skue icons preserved, and light window titlebar with left buttons.
+- **Clock fix spotted during testing:** on first login, running `evaluateScript` after `plasma-apply-lookandfeel --resetLayout` caused the digital clock to stack date below time (`8:08 PM / 29/11/26`), whereas `plasma-apply-lookandfeel --resetLayout` alone rendered it cleanly on one line (`29/11/26  8:14 PM`) in both Light and Dark tests. Removed the redundant second `evaluateScript` call from `modules/tanix/default.nix` (and mirrored the same cleanup in `apps/tanux/rpm/tanux-desktop-kdekute.spec`). Re-ran `./scripts/check-desktops.sh` after the edit.
+
+**Status:** Fusion test VM stopped (`~/Workspace/FusionVMs/tanix/vm` kept with installed KDEKute disk). Builders stopped. Not rebuilt after the 1-line `default.nix` clock-startup cleanup. Nothing committed.

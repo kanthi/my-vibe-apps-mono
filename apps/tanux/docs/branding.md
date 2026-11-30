@@ -20,10 +20,12 @@
 
 Fedora trademark rules require remixes to swap out `fedora-release` and `fedora-logos`. All Tanux branding and defaults ship as `noarch` RPMs built by `./scripts/build-rpms.sh` into `build/repo/` (embedded on the ISO at `/tanux-repo`):
 
-- **`tanux-release`** (`common`, default, `kde`, `sway`, `server`, `server-web`, `security`): provides `system-release`, `system-release(45)`, `system-release-product`; conflicts `fedora-release`, `fedora-release-variant`, `generic-release`; sets `/usr/lib/os-release` via Lua `%post` scriptlet so empty-chroot installs never fail on missing `/bin/sh`.
+- **`tanux-release`** (`common`, default, `kde`, `kdekute`, `sway`, `server`, `server-web`, `security`): provides `system-release`, `system-release(45)`, `system-release-product`; conflicts `fedora-release`, `fedora-release-variant`, `generic-release`; sets `/usr/lib/os-release` via Lua `%post` scriptlet so empty-chroot installs never fail on missing `/bin/sh`.
 - **`tanux-logos`** (`tanux-logos`, `tanux-logos-httpd`): provides `system-logos`, `system-logos-icewm`, `system-logos(httpd-logo-ng)`; conflicts `fedora-logos`, `generic-logos`; ships `tanux` icons, menu icon symlinks, and Plymouth `spinner` watermark.
 - **`tanux-backgrounds`**: renders `tanux-dark.svg` and `tanux-light.svg` at 3840x2160 into `/usr/share/backgrounds/tanux/`, `/usr/share/wallpapers/Tanux-{dark,light}/` (KDE), and `/usr/share/gnome-background-properties/tanux.xml`.
+- **`tanux-icons-skue`**: installs the `tanux-minimal-skue` icon theme (apps, places/trash, and monochrome status icons) into `/usr/share/icons/tanux-minimal-skue/`.
 - **`tanux-desktop-kde`**: installs `/usr/share/tanux/plasma-layout.js`, `/usr/libexec/tanux-plasma-setup` (runs once per user via `/etc/xdg/autostart/tanux-plasma-setup.desktop`), and `/etc/xdg/kwinrc` (`ButtonsOnLeft=XIA`, `ButtonsOnRight=`).
+- **`tanux-desktop-kdekute`**: installs `/usr/share/tanux/kdekute-layout.js`, both `org.tanux.kdekute.dark` (`KDEKute Dark`, default) and `org.tanux.kdekute.light` (`KDEKute Light`) Plasma Global Themes under `/usr/share/plasma/look-and-feel/`, `/usr/libexec/tanux-kdekute-setup` (once-per-user autostart), and `/etc/xdg/{kwinrc,kdeglobals,kscreenlockerrc,baloofilerc}`.
 - **`tanux-desktop-sway`**: installs `/etc/sway/config.d/90-tanux.conf`, which `sway-config-fedora` includes automatically.
 - **`tanux-server-web`**: installs `/etc/tanux/Caddyfile`, a `caddy.service.d/tanux.conf` drop-in, `tmpfiles.d` for `/var/www`, and a systemd preset enabling `caddy.service`.
 - **`tanux-security`**: meta-package requiring `tanux-desktop-kde` with an empty `Requires:` block for future security tools.

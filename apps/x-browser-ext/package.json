@@ -1,0 +1,14 @@
+{
+  "name": "x-browser-ext",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Save images—including multiple images from a single X post—to Eagle on macOS.",
+  "scripts": {
+    "sync": "node scripts/sync.js",
+    "test": "node scripts/sync.js && node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

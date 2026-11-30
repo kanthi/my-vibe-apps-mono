@@ -57,6 +57,25 @@ Conflicts:      tanux-release-variant
 %description kde
 Release identity files for Tanux KDE Plasma.
 
+%package kdekute
+Summary:        Tanux release files (KDEKute)
+Requires:       tanux-release-common = %{version}-%{release}
+Requires:       distribution-systemd-presets
+Provides:       system-release
+Provides:       system-release(%{dist_version})
+Provides:       system-release(releasever) = %{dist_version}
+Provides:       system-release-product
+Provides:       tanux-release-variant = %{version}-%{release}
+Conflicts:      system-release
+Conflicts:      fedora-release
+Conflicts:      fedora-release-variant
+Conflicts:      fedora-release-identity
+Conflicts:      generic-release
+Conflicts:      tanux-release-variant
+
+%description kdekute
+Release identity files for Tanux KDEKute.
+
 %package sway
 Summary:        Tanux release files (Sway)
 Requires:       tanux-release-common = %{version}-%{release}
@@ -172,6 +191,7 @@ EOF
 
 write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-default "" ""
 write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-kde "KDE Plasma" "kde"
+write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-kdekute "KDEKute" "kdekute"
 write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-sway "Sway" "sway"
 write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-server "Server" "server"
 write_os_release %{buildroot}%{_prefix}/lib/os.release.d/os-release-server-web "Server Web" "server-web"
@@ -254,6 +274,12 @@ posix.symlink("os.release.d/os-release-default", "%{_prefix}/lib/os-release")
 %post kde -p <lua>
 os.remove("%{_prefix}/lib/os-release")
 posix.symlink("os.release.d/os-release-kde", "%{_prefix}/lib/os-release")
+
+%files kdekute
+%{_prefix}/lib/os.release.d/os-release-kdekute
+%post kdekute -p <lua>
+os.remove("%{_prefix}/lib/os-release")
+posix.symlink("os.release.d/os-release-kdekute", "%{_prefix}/lib/os-release")
 
 %files sway
 %{_prefix}/lib/os.release.d/os-release-sway

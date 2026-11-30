@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Obsidian Clipper — Settings</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+        font-size: 14px;
+      }
+      body {
+        max-width: 560px;
+        margin: 32px auto;
+        padding: 0 16px;
+      }
+      label {
+        display: block;
+        margin-bottom: 14px;
+      }
+      label span {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+        border-radius: 6px;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        font: inherit;
+      }
+      button {
+        padding: 8px 14px;
+        border-radius: 6px;
+        border: none;
+        background: #7e22ce;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        font: inherit;
+      }
+      #status {
+        margin-top: 12px;
+        min-height: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Obsidian Clipper Settings</h1>
+
+    <label>
+      <span>Obsidian Vault Name (leave blank for currently open vault)</span>
+      <input id="vaultName" type="text" placeholder="MyVault" />
+    </label>
+
+    <label>
+      <span>Default Folder for Web Pages</span>
+      <input id="webFolder" type="text" placeholder="Clippings/Web" />
+    </label>
+
+    <label>
+      <span>Default Folder for X Posts</span>
+      <input id="xFolder" type="text" placeholder="Clippings/X" />
+    </label>
+
+    <label>
+      <span>Default Tags (comma-separated)</span>
+      <input id="defaultTags" type="text" placeholder="clipping" />
+    </label>
+
+    <label>
+      <span>Delivery Mode</span>
+      <select id="deliveryMode">
+        <option value="uri">Obsidian URI (obsidian://new — no plugin required)</option>
+        <option value="rest">Obsidian Local REST API plugin</option>
+      </select>
+    </label>
+
+    <label>
+      <span>URI Behavior (when file already exists)</span>
+      <select id="uriBehavior">
+        <option value="new">Create new unique file</option>
+        <option value="append">Append to existing file</option>
+        <option value="overwrite">Overwrite existing file</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Local REST API URL (only used in REST mode)</span>
+      <input id="restApiUrl" type="url" placeholder="http://localhost:27123" />
+    </label>
+
+    <label>
+      <span>Local REST API Key (only used in REST mode)</span>
+      <input id="restApiKey" type="password" placeholder="Optional API key" />
+    </label>
+
+    <button id="save" type="button">Save Settings</button>
+    <div id="status" role="status"></div>
+
+    <script src="obsidian.js"></script>
+    <script src="storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

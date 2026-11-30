@@ -10,7 +10,7 @@ Sibling project: [Tanix](../tanix/), the NixOS-based distro. The two are indepen
 
 - **Everything-style netinstall ISO (~1.3 GB).** Boots into a classic white-on-black GRUB menu where you pick the edition, then runs an interactive Anaconda install pulling only that edition's packages from Fedora 45 mirrors plus the embedded `/tanux-repo` RPM repository.
 - **Tanux Server ISO.** Text-mode Anaconda with a server-only boot menu: Minimal (SSH only, default), Web (Caddy), FTP (vsftpd), Containers (Podman), and Custom (pick the roles at install time). See [docs/server-iso.md](docs/server-iso.md).
-- **Five desktop-ISO editions.** KDE Plasma, Sway, Server: Minimal, Server: Web (Caddy), and Security Edition (KDE plus an empty meta-package ready for a curated security tool set).
+- **Six desktop-ISO editions.** KDE Plasma, KDEKute (minimal KDE with a Cutefish/macOS-style layout, Dark/Light global themes, and Tanux Minimal Skue icons), Sway, Server: Minimal, Server: Web (Caddy), and Security Edition (KDE plus an empty meta-package ready for a curated security tool set).
 - **A Tanux KDE desktop.** KDE Plasma arranged with a menu bar on top, a floating dock at the bottom, and window buttons on the left, built only from stock Plasma parts.
 - **Tanux branding.** Name in `/etc/os-release` (`NAME=Tanux`, `ID=tanux`, `LOGO=tanux`), system icon, boot menu, Plymouth boot splash, Anaconda branding (`product.img`), and 4K dark/light wallpapers shipped as `noarch` RPMs.
 
@@ -32,7 +32,7 @@ Details: [docs/building.md](docs/building.md).
 
 | Path | What it is |
 | --- | --- |
-| `rpm/` | `noarch` RPM specs (`tanux-release`, `tanux-logos`, `tanux-backgrounds`, `tanux-desktop-kde`, `tanux-desktop-sway`, `tanux-server-web`, `tanux-security`) |
+| `rpm/` | `noarch` RPM specs (`tanux-release`, `tanux-logos`, `tanux-backgrounds`, `tanux-icons-skue`, `tanux-desktop-kde`, `tanux-desktop-kdekute`, `tanux-desktop-sway`, `tanux-server-web`, `tanux-security`) |
 | `assets/` | Tanux SVG logo, transparent stacked-disk mark, and 4K dark/light SVG wallpapers |
 | `installer/` | Single edition table for both ISOs (`editions.py`), Kickstart/GRUB generator (`build_configs.py`), white-on-black GRUB theme, and Anaconda branding assets (`product.img`) |
 | `scripts/` | Builder setup, RPM build, Kickstart/DNF5 checks, ISO build, Fusion test VM, and VNC automation |

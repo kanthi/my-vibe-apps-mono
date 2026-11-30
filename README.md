@@ -16,6 +16,7 @@ templates/    copy-paste starters — copy into apps/, never import
 
 | App | What it is | Stack | Status |
 |-----|------------|-------|--------|
+| [prahari](apps/prahari/) | Unified security platform: one agent + console for EDR-lite, DLP, malware (ClamAV/YARA), device/app/web control, posture and response | Rust (agent + axum/tonic server), Leptos console | wip |
 | [pramana](apps/pramana/) | Menu-bar Activity Monitor that lists apps, not processes | macOS (not started) | wip |
 | [ekagra](apps/ekagra/) | Menu-bar Pomodoro timer (Ekagra, formerly Focus). Moved to [kanthi/ekagra](https://github.com/kanthi/ekagra) | macOS (SwiftUI/AppKit, SwiftPM) | graduated |
 | [meter](apps/meter/) | Mac app and menu-bar monitor of local AI usage: Codex, Grok, Claude Code, Cursor, agy | macOS (Swift / SwiftUI, SwiftPM) | wip |
@@ -28,6 +29,8 @@ templates/    copy-paste starters — copy into apps/, never import
 | [tanix](apps/tanix/) | Custom Linux distro based on NixOS: one flake builds a live + installer ISO offering KDE, Hyprland, two server setups and a Security Edition | Linux distro (NixOS / Nix flakes, Calamares) | wip |
 | [tanux](apps/tanux/) | Custom Linux distro based on Fedora 45: Everything-style netinstall ISO offering KDE, Sway, two server setups and a Security Edition, plus a text-only Tanux Server ISO (SSH, web, FTP, containers) | Linux distro (Fedora 45; Everything netinst + Anaconda + RPMs) | wip |
 | [guarto](apps/guarto/) | Renamed Octavo and moved to [kanthi/octavo](https://github.com/kanthi/octavo): Markdown books to a website, EPUB and PDF | CLI (Go) | graduated |
+| [x-browser-ext](apps/x-browser-ext/) | Saves images—including multiple images from a single X post—to the Eagle app on macOS | Browser extension (Safari first; `shared/` ready for Chrome/Firefox) | wip |
+| [obs-browser-ext](apps/obs-browser-ext/) | Clips X posts and any web page as Markdown to Obsidian | Browser extension (Safari first; `shared/` ready for Chrome/Firefox) | wip |
 
 Status is one of: `wip`, `usable`, `shipped`, `archived`, `graduated`.
 

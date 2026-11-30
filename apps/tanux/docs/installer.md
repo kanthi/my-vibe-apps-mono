@@ -13,6 +13,7 @@ At boot, the white-on-black GRUB menu offers:
 | Entry | Kickstart | What is installed |
 | --- | --- | --- |
 | `Install Tanux: KDE Plasma` (default) | `/ks/kde.ks` | `@kde-desktop-environment`, `kate`, `firefox`, `tanux-release-kde`, `tanux-logos`, `tanux-desktop-kde` (macOS-style layout + wallpapers), `plasmalogin` enabled, `graphical.target` |
+| `Install Tanux: KDEKute` | `/ks/kdekute.ks` | Minimal KDE Plasma 6 (`plasma-desktop`, `plasma-workspace`, `kwin`, `dolphin`, `konsole`, `kate`, `ark`, `spectacle`, `kcalc`, `firefox`, PipeWire, `plasmalogin`), `tanux-release-kdekute`, `tanux-logos`, `tanux-icons-skue`, `tanux-desktop-kdekute` (slim 26 px top bar with global menu & single-line clock, centered floating pill dock with Application Dashboard, pinned apps & Trash, left window buttons, Dark default + **KDEKute Light** Global Theme in System Settings) |
 | `Install Tanux: Sway` | `/ks/sway.ks` | `@sway-desktop-environment`, `kitty`, `dolphin`, `tanux-release-sway`, `tanux-logos`, `tanux-desktop-sway` (Tanux wallpaper + `kitty` default), `sddm` enabled, `graphical.target` |
 | `Install Tanux: Server Minimal` | `/ks/server-minimal.ks` | `@core`, `@standard`, `openssh-server`, `NetworkManager`, `firewalld` (`ssh` open), `PermitRootLogin no`, `tanux-release-server`, `tanux-logos`, `multi-user.target` |
 | `Install Tanux: Server Web (Caddy)` | `/ks/server-web.ks` | Server Minimal plus `tanux-release-server-web` and `tanux-server-web` (`caddy` serving `/var/www` on `:80`, `caddy.service` enabled, HTTP/HTTPS open in firewalld) |

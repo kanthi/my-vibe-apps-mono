@@ -18,6 +18,10 @@ let
 
   # Preview tiles for the choices that upstream ships no screenshot for.
   tiles = {
+    kdekute = {
+      title = "KDEKute";
+      subtitle = "Minimal KDE";
+    };
     hyprland = {
       title = "Hyprland";
       subtitle = "on Tanix";

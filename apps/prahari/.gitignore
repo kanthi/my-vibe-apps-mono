@@ -1,0 +1,9 @@
+/target/
+**/*.rs.bk
+.env
+*.db
+*.db-wal
+*.db-shm
+/third_party/*/download/
+/dist/
+node_modules/

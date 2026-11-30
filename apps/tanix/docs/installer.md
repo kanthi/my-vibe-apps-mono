@@ -17,6 +17,7 @@ The System page is where the kind of installation is chosen:
 | Choice | What is installed |
 | --- | --- |
 | Desktop: KDE Plasma (default) | Plasma 6 with the Tanix layout (menu bar on top, dock at the bottom, window buttons on the left), Tanix wallpaper on desktop, login and lock screens, Tanix accent colour, extra apps, Flatpak with Flathub |
+| Desktop: KDEKute | Minimal KDE Plasma 6 (no KDE PIM, Elisa, Gwenview, Okular, KHelpCenter, KRdp, Baloo, or Flatpak) styled after Cutefish and macOS using only stock Plasma parts: slim 26 px top bar (compact menu, global menu, tray, single-line clock), centered floating dock (Application Dashboard, pinned apps, Trash), left window buttons, Tanix Minimal Skue icons, and both **KDEKute Dark** (default) and **KDEKute Light** Global Themes in System Settings |
 | Desktop: Hyprland | Hyprland started through UWSM, SDDM, kitty, hyprlauncher, Dolphin, plus the Tanix setup: config, Waybar, hyprlock, hypridle, mako, clipboard history, screenshots |
 | Server: Minimal | No desktop and no graphical programs. SSH with keys only, fail2ban, nightly upgrades. |
 | Server: Web (Caddy) | Server: Minimal plus Caddy serving `/var/www` (welcome page included) on port 80; ports 80 and 443 open; `tanix-web-setup` sets the domain. |
